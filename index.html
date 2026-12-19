@@ -3,198 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08051f">
 <title>JMR Prediction</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
 body{
-font-family:Arial,sans-serif;
-color:white;
-min-height:100vh;
-padding:15px;
-background:linear-gradient(-45deg,#10052f,#25105c,#062c50,#42136a,#07152f);
-background-size:100% 300%;
-animation:bg 9s ease infinite;
-overflow-x:hidden;
+ font-family:Arial,sans-serif;
+ color:white;
+ min-height:100vh;
+ background:#08051f;
+ overflow-x:hidden;
 }
+
+/* Animated Background */
+.bg-animation{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:linear-gradient(
+  180deg,
+  #08051f,
+  #35105a,
+  #101c4b,
+  #542078,
+  #08051f
+ );
+ background-size:100% 300%;
+ animation:bgMove 8s ease-in-out infinite alternate;
+}
+
+.bg-animation::after{
+ content:"";
+ position:absolute;
+ width:100%;
+ height:100%;
+ background:
+ radial-gradient(circle at 20% 30%,#8a4dff55,transparent 35%),
+ radial-gradient(circle at 80% 70%,#008cff44,transparent 35%);
+ animation:glowMove 6s ease-in-out infinite alternate;
+}
+
 @keyframes bgMove{
-  0%{
-    background-position:top;
-  }
-  100%{
-    background-position:bottom;
-  }
+ 0%{background-position:50% 0%}
+ 100%{background-position:50% 100%}
 }
-body:before{
-content:"";
-position:fixed;
-inset:-50%;
-z-index:-1;
-pointer-events:none;
-background:
-radial-gradient(circle at 25% 30%,#7546ff66,transparent 25%),
-radial-gradient(circle at 75% 65%,#00baff55,transparent 28%),
-radial-gradient(circle at 50% 90%,#a52cff44,transparent 25%);
-filter:blur(35px);
-animation:light 12s ease-in-out infinite alternate;
+
+@keyframes glowMove{
+ 0%{transform:translateY(-35px)}
+ 100%{transform:translateY(35px)}
 }
-@keyframes light{
-from{transform:translate(-5%,-3%) scale(1)}
-to{transform:translate(5%,5%) scale(1.15)}
-}
+
+/* Running Text */
 .ticker{
-overflow:hidden;white-space:nowrap;
-background:#171331;border:1px solid #6653a5;
-border-radius:30px;padding:13px 0;
-margin:5px auto 25px;max-width:650px;
-color:#ffca83;font-weight:bold;
+ position:relative;
+ z-index:2;
+ width:100%;
+ overflow:hidden;
+ white-space:nowrap;
+ background:#090817;
+ color:#ffd84d;
+ padding:11px 0;
+ font-size:13px;
+ font-weight:bold;
 }
+
 .ticker span{
-display:inline-block;padding-left:100%;
-animation:scroll 18s linear infinite;
+ display:inline-block;
+ padding-left:100%;
+ animation:tickerMove 18s linear infinite;
 }
-@keyframes scroll{
-to{transform:translateX(-100%)}
+
+@keyframes tickerMove{
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-100%)}
 }
+
+/* Main Box */
 .container{
-max-width:650px;margin:auto;
-padding:28px 20px;text-align:center;
-border:1px solid #ffffff35;
-border-radius:32px;
-background:rgba(255,255,255,.09);
-box-shadow:0 15px 50px #0005;
-backdrop-filter:blur(12px);
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:390px;
+ margin:28px auto;
+ padding:22px 16px;
+ text-align:center;
+ background:rgba(10,8,35,.82);
+ border:1px solid #7960e9;
+ border-radius:17px;
+ box-shadow:0 0 25px #5639bb55;
 }
+
+/* Logo */
 .logo{
-width:190px;height:190px;
-object-fit:contain;border-radius:50%;
-margin-bottom:20px;
-border:4px solid #ffffff55;
-box-shadow:0 0 30px #36baff88;
+ width:100px;
+ height:100px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 12px;
 }
-.tag{
-display:inline-block;padding:10px 20px;
-border-radius:30px;background:#ffffff16;
-border:1px solid #ff9d6655;
-letter-spacing:2px;font-size:13px;
-margin-bottom:20px;
+
+/* Heading */
+h1{
+ font-size:25px;
+ color:#ffffff;
+ margin-bottom:7px;
 }
-h1{font-size:36px;margin-bottom:15px}
-h1 span{color:#ffae55}
-.intro{
-color:#d0d0e5;line-height:1.7;
-font-size:17px;margin-bottom:28px;
+
+.subtitle{
+ font-size:13px;
+ color:#d8d2ff;
+ margin-bottom:20px;
 }
-.features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;margin-bottom:28px;
+
+/* Report Boxes */
+.report{
+ background:rgba(55,35,112,.75);
+ border:1px solid #7056d5;
+ border-radius:10px;
+ padding:13px 8px;
+ margin:10px 0;
+ font-size:14px;
+ font-weight:bold;
 }
-.feature{
-background:#ffffff12;
-border:1px solid #ffffff20;
-border-radius:18px;padding:20px 5px;
-font-size:14px;font-weight:bold;line-height:1.5;
-}
-.feature b{display:block;font-size:27px;margin-bottom:8px}
+
+/* WhatsApp Button */
 .join{
-display:flex;align-items:center;
-justify-content:space-between;
-gap:10px;width:100%;padding:20px 16px;
-border-radius:22px;text-decoration:none;
-color:white;font-size:20px;font-weight:bold;
-margin:15px 0;transition:.3s;
+ display:block;
+ margin:22px auto 10px;
+ padding:15px 12px;
+ width:100%;
+ border-radius:35px;
+ background:#16c65b;
+ color:white;
+ text-decoration:none;
+ font-size:15px;
+ font-weight:bold;
+ box-shadow:0 0 12px #16c65b;
+ animation:whatsappPulse 1.5s infinite;
 }
-.join:hover{transform:scale(1.03)}
-.whatsapp{
-background:linear-gradient(110deg,#08a84b,#20d66b);
-box-shadow:0 8px 25px #00c85a55;
-animation:bgMove 8s ease-in-out infinite alternate;
+
+@keyframes whatsappPulse{
+ 0%{
+  transform:scale(1);
+  box-shadow:0 0 8px #16c65b;
+ }
+ 50%{
+  transform:scale(1.045);
+  box-shadow:0 0 24px #16c65b;
+ }
+ 100%{
+  transform:scale(1);
+  box-shadow:0 0 8px #16c65b;
+ }
 }
-@keyframes pulse{
-50%{box-shadow:0 0 30px #20d66b99}
+
+.note{
+ font-size:11px;
+ color:#c9c5df;
+ line-height:1.6;
+ margin-top:18px;
 }
-.telegram{background:linear-gradient(110deg,#168bd0,#22b8ed)}
-.sub{display:block;font-size:12px;font-weight:normal;margin-top:5px}
-.badges{margin-top:22px}
-.badges span{
-display:inline-block;padding:10px 13px;
-border-radius:30px;background:#ffffff16;
-margin:4px;font-size:13px;
-}
-.note{font-size:12px;color:#aaa;margin-top:22px;line-height:1.6}
-footer{text-align:center;color:#aaa;padding:30px 0 15px;font-size:13px}
-footer a{color:#ddd;text-decoration:none;margin:8px}
-@media(max-width:400px){
-h1{font-size:29px}
-.container{padding:25px 14px}
-.logo{width:155px;height:155px}
-.feature{font-size:12px}
+
+footer{
+ position:relative;
+ z-index:2;
+ text-align:center;
+ font-size:11px;
+ color:#aaa;
+ padding:5px 10px 20px;
 }
 </style>
 </head>
+
 <body>
 
+<div class="bg-animation"></div>
+
 <div class="ticker">
-<span>🏏 WELCOME TO JMR PREDICTION • MATCH ANALYSIS • PITCH REPORT • TEAM NEWS • DAILY CRICKET UPDATES • 🏏</span>
+<span>
+🏏 JMR PREDICTION • TODAY MATCH REPORT • BIG BASH LEAGUE • MATCH ANALYSIS • JOIN NOW • 🏏
+</span>
 </div>
 
-<main class="container">
+<div class="container">
 
-<img class="logo" src="jmr-logo.png" alt="JMR Prediction Logo">
+<img
+ class="logo"
+ src="jmr-logo.png"
+ alt="JMR Prediction Logo"
+>
 
-<div class="tag">🟢 CRICKET OPINION</div>
+<h1>JMR PREDICTION</h1>
 
-<h1>JMR <span>Prediction</span></h1>
-
-<p class="intro">
-Har match ki seedhi aur saaf information.
-Team news, pitch report aur match analysis,
-sab ek jagah.
-</p>
-
-<div class="features">
-<div class="feature"><b>🏏</b>Match<br>Analysis</div>
-<div class="feature"><b>📊</b>Pitch & Team<br>News</div>
-<div class="feature"><b>⚡</b>Live<br>Updates</div>
+<div class="subtitle">
+TODAY MATCH REPORT
 </div>
 
-<a class="join whatsapp"
-href="https://wa.me/919765617462"
-target="_blank">
-<span>🟢</span>
-<span>WhatsApp JOIN NOW
-<small class="sub">Tap to connect with us</small></span>
-<span>❯</span>
+<div class="report">
+🏏 BIG BASH LEAGUE
+</div>
+
+<div class="report">
+📋 MATCH ANALYSIS
+</div>
+
+<div class="report">
+🎯 TOSS & SESSION UPDATES
+</div>
+
+<a
+ class="join"
+ href="https://wa.me/919765617462?text=Hello%20JMR%20Prediction%2C%20Mujhe%20Today%20Match%20Report%20chahiye."
+ target="_blank"
+ rel="noopener"
+>
+💬 JOIN NOW ON WHATSAPP
 </a>
 
-<a class="join telegram"
-href="https://t.me/"
-target="_blank">
-<span>✈️</span>
-<span>Join Telegram
-<small class="sub">Tap to join channel</small></span>
-<span>❯</span>
-</a>
-
-<div class="badges">
-<span>✓ Free to join</span>
-<span>✓ Daily updates</span>
-<span>✓ Cricket news</span>
+<div class="note">
+Match information is for general informational and entertainment purposes only. No guaranteed results.
 </div>
 
-<p class="note">
-Cricket information and opinions are for
-entertainment purposes only. No outcome is guaranteed.
-</p>
-
-</main>
+</div>
 
 <footer>
-<a href="#about">About</a>
-<a href="https://wa.me/919765614762">Contact</a>
-<a href="#privacy">Privacy</a>
-<a href="#terms">Terms</a>
-<p style="margin-top:15px">© 2026 JMR Prediction</p>
+© 2026 JMR Prediction
 </footer>
 
 </body>
