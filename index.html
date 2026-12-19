@@ -12,14 +12,17 @@ color:white;
 min-height:100vh;
 padding:15px;
 background:linear-gradient(-45deg,#10052f,#25105c,#062c50,#42136a,#07152f);
-background-size:400% 400%;
+background-size:100% 300%;
 animation:bg 9s ease infinite;
 overflow-x:hidden;
 }
-@keyframes bg{
-0%{background-position:0% 50%}
-50%{background-position:100% 50%}
-100%{background-position:0% 50%}
+@keyframes bgMove{
+  0%{
+    background-position:top;
+  }
+  100%{
+    background-position:bottom;
+  }
 }
 body:before{
 content:"";
@@ -105,7 +108,7 @@ margin:15px 0;transition:.3s;
 .whatsapp{
 background:linear-gradient(110deg,#08a84b,#20d66b);
 box-shadow:0 8px 25px #00c85a55;
-animation:pulse 2s infinite;
+animation:bgMove 8s ease-in-out infinite alternate;
 }
 @keyframes pulse{
 50%{box-shadow:0 0 30px #20d66b99}
@@ -156,7 +159,7 @@ sab ek jagah.
 </div>
 
 <a class="join whatsapp"
-href="https://wa.me/919765614762"
+href="https://wa.me/919765617462"
 target="_blank">
 <span>🟢</span>
 <span>WhatsApp JOIN NOW
