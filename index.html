@@ -3,238 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08051f">
-<title>JMR Prediction</title>
+
+<title>JMR ANYLISIT 888</title>
+<meta name="description" content="JMR ANYLISIT 888 Cricket Match Analysis">
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
  font-family:Arial,sans-serif;
  color:white;
  min-height:100vh;
- background:#08051f;
+ background:linear-gradient(130deg,#24145c,#090d27,#111d42,#25104d);
+ background-size:400% 400%;
+ animation:bgmove 8s ease infinite;
+ padding:10px;
  overflow-x:hidden;
+ position:relative;
 }
 
-/* Animated Background */
-.bg-animation{
- position:fixed;
- inset:0;
- z-index:0;
- pointer-events:none;
- background:linear-gradient(
-  180deg,
-  #08051f,
-  #35105a,
-  #101c4b,
-  #542078,
-  #08051f
- );
- background-size:100% 300%;
- animation:bgMove 8s ease-in-out infinite alternate;
+@keyframes bgmove{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
 }
 
-.bg-animation::after{
+/* ANIMATED BACKGROUND LIGHTS */
+
+body:before,body:after{
  content:"";
- position:absolute;
- width:100%;
- height:100%;
- background:
- radial-gradient(circle at 20% 30%,#8a4dff55,transparent 35%),
- radial-gradient(circle at 80% 70%,#008cff44,transparent 35%);
- animation:glowMove 6s ease-in-out infinite alternate;
+ position:fixed;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ filter:blur(75px);
+ opacity:.5;
+ z-index:-1;
+ pointer-events:none;
+ animation:float 5s ease-in-out infinite alternate;
 }
 
-@keyframes bgMove{
- 0%{background-position:50% 0%}
- 100%{background-position:50% 100%}
+body:before{
+ background:#8b38ff;
+ top:5%;
+ left:-80px;
 }
 
-@keyframes glowMove{
- 0%{transform:translateY(-35px)}
- 100%{transform:translateY(35px)}
+body:after{
+ background:#00aaff;
+ bottom:5%;
+ right:-80px;
+ animation-delay:2s;
 }
 
-/* Running Text */
-.ticker{
- position:relative;
- z-index:2;
- width:100%;
- overflow:hidden;
- white-space:nowrap;
- background:#090817;
- color:#ffd84d;
- padding:11px 0;
- font-size:13px;
- font-weight:bold;
+@keyframes float{
+ 0%{transform:translate(0,0) scale(1)}
+ 50%{transform:translate(50px,70px) scale(1.3)}
+ 100%{transform:translate(-20px,120px) scale(.9)}
 }
 
-.ticker span{
- display:inline-block;
- padding-left:100%;
- animation:tickerMove 18s linear infinite;
-}
+/* MAIN CARD */
 
-@keyframes tickerMove{
- 0%{transform:translateX(0)}
- 100%{transform:translateX(-100%)}
-}
-
-/* Main Box */
-.container{
- position:relative;
- z-index:2;
- width:90%;
- max-width:390px;
- margin:28px auto;
- padding:22px 16px;
+.card{
+ max-width:400px;
+ margin:8px auto;
+ padding:15px 12px;
  text-align:center;
- background:rgba(10,8,35,.82);
- border:1px solid #7960e9;
- border-radius:17px;
- box-shadow:0 0 25px #5639bb55;
+ border:1px solid #ffffff30;
+ border-radius:22px;
+ background:rgba(255,255,255,.09);
+ backdrop-filter:blur(18px);
+ box-shadow:0 15px 50px #0005;
 }
 
-/* Logo */
+/* LOGO */
+
 .logo{
- width:100px;
- height:100px;
- object-fit:contain;
- display:block;
- margin:0 auto 12px;
+ width:65px;
+ height:65px;
+ margin:0 auto 10px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#ff9b32,#f32669);
+ border:4px solid #ffffff35;
+ outline:2px dashed #ffb65b80;
+ font-size:22px;
+ font-weight:900;
+ animation:logoglow 3s infinite alternate;
 }
 
-/* Heading */
+@keyframes logoglow{
+ from{box-shadow:0 0 5px #ff9b32}
+ to{box-shadow:0 0 22px #ff9b32}
+}
+
+.tag{
+ display:inline-block;
+ padding:6px 12px;
+ border-radius:30px;
+ background:#ffffff18;
+ border:1px solid #ff9b5560;
+ color:#ffd6a5;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+ margin-bottom:10px;
+}
+
 h1{
- font-size:25px;
- color:#ffffff;
+ font-size:23px;
  margin-bottom:7px;
 }
 
-.subtitle{
- font-size:13px;
- color:#d8d2ff;
- margin-bottom:20px;
+h1 span{color:#ffae54}
+
+.intro{
+ color:#d2d1e8;
+ line-height:1.5;
+ font-size:12px;
+ margin-bottom:12px;
 }
 
-/* Report Boxes */
-.report{
- background:rgba(55,35,112,.75);
- border:1px solid #7056d5;
- border-radius:10px;
- padding:13px 8px;
- margin:10px 0;
- font-size:14px;
+/* TWO COLUMN GRID */
+
+.sections{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+
+.section{
+ min-height:68px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:8px 5px;
+ border-radius:12px;
+ border:1px solid #168bff80;
+ background:linear-gradient(145deg,#123b85,#101b49);
+ box-shadow:0 0 10px #008cff40;
+ font-size:11px;
  font-weight:bold;
+ line-height:1.4;
+ animation:cardglow 2.5s infinite alternate;
+ transition:.3s;
 }
 
-/* WhatsApp Button */
-.join{
+@keyframes cardglow{
+ from{box-shadow:0 0 5px #008cff40}
+ to{box-shadow:0 0 18px #008cff90}
+}
+
+.section:hover{
+ transform:translateY(-3px);
+ border-color:#42caff;
+}
+
+.section .emoji{
+ font-size:19px;
+ margin-bottom:3px;
+}
+
+.section small{
  display:block;
- margin:22px auto 10px;
- padding:15px 12px;
- width:100%;
- border-radius:35px;
- background:#16c65b;
- color:white;
- text-decoration:none;
- font-size:15px;
- font-weight:bold;
- box-shadow:0 0 12px #16c65b;
- animation:whatsappPulse 1.5s infinite;
+ color:#b9c9e5;
+ font-size:9px;
+ font-weight:normal;
+ margin-top:3px;
 }
 
-@keyframes whatsappPulse{
- 0%{
-  transform:scale(1);
-  box-shadow:0 0 8px #16c65b;
+/* WHATSAPP BUTTON */
+
+.whatsapp{
+ display:block;
+ margin-top:13px;
+ padding:13px 8px;
+ border-radius:16px;
+ text-decoration:none;
+ color:white;
+ background:linear-gradient(110deg,#00a84f,#20d76a,#00a84f);
+ background-size:200% auto;
+ border:1px solid #72ffad;
+ box-shadow:0 0 15px #00ff8a90,0 0 30px #00d86a60;
+ animation:pulse 1.8s infinite,shine 4s linear infinite;
+}
+
+@keyframes pulse{
+ 0%,100%{
+ transform:scale(1);
+ box-shadow:0 0 12px #00ff8a70;
  }
  50%{
-  transform:scale(1.045);
-  box-shadow:0 0 24px #16c65b;
+ transform:scale(1.025);
+ box-shadow:0 0 30px #00ff9b;
  }
- 100%{
-  transform:scale(1);
-  box-shadow:0 0 8px #16c65b;
- }
+}
+
+@keyframes shine{
+ to{background-position:200% center}
+}
+
+.wa-title{
+ font-size:17px;
+ font-weight:900;
+}
+
+.wa-sub{
+ font-size:10px;
+ margin-top:5px;
 }
 
 .note{
- font-size:11px;
- color:#c9c5df;
- line-height:1.6;
- margin-top:18px;
+ display:inline-block;
+ padding:7px 10px;
+ margin-top:10px;
+ border-radius:30px;
+ background:#ffffff18;
+ color:#e0def3;
+ font-size:10px;
 }
 
+.disclaimer{
+ font-size:10px;
+ color:#aaa9c7;
+ margin-top:10px;
+ line-height:1.5;
+}
+
+/* FOOTER */
+
 footer{
- position:relative;
- z-index:2;
+ max-width:400px;
+ margin:20px auto 8px;
  text-align:center;
+ color:#c0bed5;
  font-size:11px;
- color:#aaa;
- padding:5px 10px 20px;
+}
+
+footer a{
+ color:#d4d0ed;
+ text-decoration:none;
+ margin:0 5px;
+}
+
+footer p{margin-top:10px}
+
+@media(max-width:350px){
+ h1{font-size:21px}
+ .section{font-size:10px}
+ .wa-title{font-size:15px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="bg-animation"></div>
+<main class="card">
 
-<div class="ticker">
-<span>
-🏏 JMR PREDICTION • TODAY MATCH REPORT • BIG BASH LEAGUE • MATCH ANALYSIS • JOIN NOW • 🏏
-</span>
-</div>
+ <div class="logo">JMR</div>
 
-<div class="container">
+ <div class="tag">● CRICKET ANALYSIS</div>
 
-<img
- class="logo"
- src="jmr-logo.png"
- alt="JMR Prediction Logo"
->
+ <h1>JMR <span>ANYLISIT 888</span></h1>
 
-<h1>JMR PREDICTION</h1>
+ <p class="intro">
+ Cricket match reports, team analysis and daily match updates.
+ </p>
 
-<div class="subtitle">
-TODAY MATCH REPORT
-</div>
+ <!-- SIX SECTIONS IN TWO COLUMNS -->
 
-<div class="report">
-🏏 BIG BASH LEAGUE
-</div>
+ <div class="sections">
 
-<div class="report">
-📋 MATCH ANALYSIS
-</div>
+  <div class="section">
+   <span class="emoji">🏏</span>
+   TODAY MATCH REPORT
+   <small>Daily Match Report</small>
+  </div>
 
-<div class="report">
-🎯 TOSS & SESSION UPDATES
-</div>
+  <div class="section">
+   <span class="emoji">🏆</span>
+   BIG BASH LEAGUE
+   <small>Big Bash Updates</small>
+  </div>
 
-<a
- class="join"
- href="https://wa.me/919765617462?text=Hello%20JMR%20Prediction%2C%20Mujhe%20Today%20Match%20Report%20chahiye."
+  <div class="section">
+   <span class="emoji">📊</span>
+   TODAY MATCH ANALYSIS
+   <small>Today's Match Overview</small>
+  </div>
+
+  <div class="section">
+   <span class="emoji">⚡</span>
+   TOSS ANALYSIS
+   <small>Toss Information</small>
+  </div>
+
+  <div class="section">
+   <span class="emoji">🏏</span>
+   MATCH ANALYSIS
+   <small>Team Overview</small>
+  </div>
+
+  <div class="section">
+   <span class="emoji">📈</span>
+   SESSION ANALYSIS
+   <small>Match Session Information</small>
+  </div>
+
+ </div>
+
+ <!-- WHATSAPP CONTACT -->
+
+ <a class="whatsapp"
+ href="https://wa.me/919011136323?text=Today%20Report%20Need"
  target="_blank"
- rel="noopener"
->
-💬 JOIN NOW ON WHATSAPP
-</a>
+ rel="noopener">
 
-<div class="note">
-Match information is for general informational and entertainment purposes only. No guaranteed results.
-</div>
+  <div class="wa-title">🟢 WHATSAPP JOIN NOW ❯</div>
+  <div class="wa-sub">Tap to Get Today Report</div>
 
-</div>
+ </a>
+
+ <div class="note">
+  ✓ Daily Updates　 ✓ Contact Us
+ </div>
+
+ <p class="disclaimer">
+ Cricket information is for general information and entertainment only.
+ </p>
+
+</main>
 
 <footer>
-© 2026 JMR Prediction
+ <a href="#about">About</a>
+ <a href="mailto:">Contact</a>
+ <a href="#privacy">Privacy</a>
+ <a href="#terms">Terms</a>
+
+ <p>© 2026 JMR ANYLISIT 888</p>
 </footer>
 
 </body>
