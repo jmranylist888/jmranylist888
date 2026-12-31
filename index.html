@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <!-- Meta Pixel Code -->
+
+<!-- META PIXEL CODE -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -11,15 +13,17 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+
 fbq('init', '1655082535819367');
 fbq('track', 'PageView');
 </script>
-<!-- End Meta Pixel Code -->
+<!-- END META PIXEL -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JMR ANYLISIT 888</title>
-<meta name="description" content="JMR ANYLISIT 888 Cricket Match Analysis">
+<title>JMR ANYLIST 888</title>
+<meta name="description" content="JMR ANYLIST 888 Cricket Match Analysis">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,8 +45,6 @@ body{
  50%{background-position:100% 50%}
  100%{background-position:0% 50%}
 }
-
-/* ANIMATED BACKGROUND LIGHTS */
 
 body:before,body:after{
  content:"";
@@ -76,8 +78,6 @@ body:after{
  100%{transform:translate(-20px,120px) scale(.9)}
 }
 
-/* MAIN CARD */
-
 .card{
  max-width:400px;
  margin:8px auto;
@@ -89,8 +89,6 @@ body:after{
  backdrop-filter:blur(18px);
  box-shadow:0 15px 50px #0005;
 }
-
-/* LOGO */
 
 .logo{
  width:65px;
@@ -140,8 +138,6 @@ h1 span{color:#ffae54}
  margin-bottom:12px;
 }
 
-/* TWO COLUMN GRID */
-
 .sections{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -188,8 +184,6 @@ h1 span{color:#ffae54}
  font-weight:normal;
  margin-top:3px;
 }
-
-/* WHATSAPP BUTTON */
 
 .whatsapp{
  display:block;
@@ -247,8 +241,6 @@ h1 span{color:#ffae54}
  line-height:1.5;
 }
 
-/* FOOTER */
-
 footer{
  max-width:400px;
  margin:20px auto 8px;
@@ -281,13 +273,11 @@ footer p{margin-top:10px}
 
  <div class="tag">● CRICKET ANALYSIS</div>
 
- <h1>JMR <span>ANYLISIT 888</span></h1>
+ <h1>JMR <span>ANYLIST 888</span></h1>
 
  <p class="intro">
  Cricket match reports, team analysis and daily match updates.
  </p>
-
- <!-- SIX SECTIONS IN TWO COLUMNS -->
 
  <div class="sections">
 
@@ -329,13 +319,13 @@ footer p{margin-top:10px}
 
  </div>
 
- <!-- WHATSAPP CONTACT -->
+ <!-- WHATSAPP BUTTON -->
 
-<a class="whatsapp"
- href="https://wa.me/919011136323?text=Today%20Report%20Need"
- target="_blank"
- rel="noopener"
- onclick="if(typeof fbq==='function'){fbq('trackCustom','WhatsAppClick');}">
+ <a class="whatsapp"
+    id="jmrWhatsapp"
+    href="https://wa.me/919011136323?text=Today%20Report%20Need"
+    target="_blank"
+    rel="noopener">
 
   <div class="wa-title">🟢 WHATSAPP JOIN NOW ❯</div>
   <div class="wa-sub">Tap to Get Today Report</div>
@@ -358,8 +348,69 @@ footer p{margin-top:10px}
  <a href="#privacy">Privacy</a>
  <a href="#terms">Terms</a>
 
- <p>© 2026 JMR ANYLISIT 888</p>
+ <p>© 2026 JMR ANYLIST 888</p>
 </footer>
+
+<!-- JMR CLICK PROTECTION -->
+<script>
+(function () {
+
+ const button = document.getElementById("jmrWhatsapp");
+ if (!button) return;
+
+ button.addEventListener("click", function(event) {
+
+   if (!event.isTrusted) {
+     event.preventDefault();
+     return;
+   }
+
+   const now = Date.now();
+
+   try {
+
+     const last = Number(
+       localStorage.getItem("jmr_last_click") || 0
+     );
+
+     if (now - last < 5000) {
+       event.preventDefault();
+       return;
+     }
+
+     localStorage.setItem(
+       "jmr_last_click",
+       String(now)
+     );
+
+     let logs = JSON.parse(
+       localStorage.getItem("jmr_click_logs") || "[]"
+     );
+
+     logs.push({
+       event: "WhatsAppClick",
+       time: new Date(now).toISOString()
+     });
+
+     logs = logs.slice(-100);
+
+     localStorage.setItem(
+       "jmr_click_logs",
+       JSON.stringify(logs)
+     );
+
+     if (typeof fbq === "function") {
+       fbq("trackCustom", "WhatsAppClick");
+     }
+
+   } catch(error) {
+     console.warn("JMR protection unavailable");
+   }
+
+ });
+
+})();
+</script>
 
 </body>
 </html>
